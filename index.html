@@ -1,539 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta
-            name="description"
-            content="Portfolio of Oleksandr Stepanov — AI automation, backend development, full-stack applications, integrations, and practical software engineering."
-        >
-        <meta name="author" content="Oleksandr Stepanov">
-        <meta name="theme-color" content="#12121a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a0c">
+<title>Oleksandr Stepanov — Rose Lake</title>
+<meta name="description" content="Web development, creative development and business automation by Oleksandr Stepanov, Ukraine.">
+<link rel="icon" href="lake/rose.svg">
+<link rel="preload" as="image" href="lake/rosarium.webp" media="(min-aspect-ratio: 1.06)">
+<link rel="preload" as="font" href="lake/cormorant-garamond-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="journey" aria-hidden="true"></div>
+<div class="stage">
+<div id="still"></div><canvas aria-hidden="true"></canvas><div class="shade"></div>
+<header>
+<button class="brand" data-go="0"><img src="lake/rose.svg" alt="">Rose Lake</button>
+<nav id="navigation"><button data-go=".218" data-i="about">About</button><button data-go=".316" data-i="services">Services</button><button data-go=".537" data-i="works">Works</button><button data-go="1" data-i="contact">Contact</button></nav>
+<div class="utilities"><button id="lang" aria-label="Change language"><span>EN</span> <b>/</b> <span>UA</span></button>
+<button aria-controls="prefs" id="options" aria-label="Visual settings" aria-expanded="false"><svg viewBox="0 0 28 28"><path d="M1 8h9m5 0h12M1 19h16m5 0h5"/><circle cx="12.5" cy="8" r="2.5"/><circle cx="19.5" cy="19" r="2.5"/></svg></button>
+<button aria-controls="navigation" id="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 28 28"><path d="M1 9h26M1 18h26"/></svg></button></div>
+</header>
+<aside hidden id="prefs"><label><span data-i="effects">Motion</span><input id="motion" type="checkbox" checked></label>
+<label><span data-i="quality">Quality</span><select id="quality"><option value="2">High</option><option value="1" selected>Balanced</option><option value="0">Low</option></select></label>
+<button id="simple" data-i="simple">Static background</button>
+<small id="status"></small></aside>
+<main>
+<section id="shore" class="on">
+<h1>Oleksandr<br>Stepanov</h1>
+<div class="ornament"><i></i></div>
+<p id="roles"><span data-i="web">Web Developer</span><i></i><span data-i="creative">Creative Developer</span><i></i><span data-i="auto">Automation Specialist</span></p>
+</section>
+<section class="panel" id="about">
+<small data-i="bioLabel">About me　 /　 Ukraine</small>
+<h2 data-i="bioTitle">I'm Oleksandr.</h2>
+<p data-i="bio"></p><p data-i="approach"></p>
+<button class="textlink" data-go=".537" data-i="selected">Selected works</button>
+</section>
+<section class="panel" id="service">
+<small><span data-i="services">Services</span>　 /　 <span id="sn"></span></small>
+<svg viewBox="0 0 48 48" id="serviceSymbol" aria-hidden="true"><path/></svg>
+<h2 id="serviceTitle"></h2><p id="serviceBody"></p><div id="serviceTech"></div>
+<div class="arrows"><button data-dir="-1" aria-label="Previous service">←</button><div id="smarks"></div><button data-dir="1" aria-label="Next service">→</button></div>
+</section>
+<section class="panel" id="work">
+<small><span data-i="selected">Selected works</span>　 /　 <span id="wn"></span></small>
+<h2 id="workTitle"></h2>
+<button id="preview" aria-label="Open case"><img id="cover" alt=""><span>↗</span></button>
+<div class="arrows"><button data-dir="-1" aria-label="Previous project">←</button><button class="textlink" id="details" data-i="open">View case</button><button data-dir="1" aria-label="Next project">→</button></div>
+</section>
+<section id="center"><h2 data-i="end">Let's build something<br>worth remembering.</h2>
+<div class="contacts"><a href="mailto:oleksandr.stepanov.tech@gmail.com" data-i="email">Email me</a><a href="https://github.com/DayDreamingg-g">GitHub</a><a href="https://www.linkedin.com/in/daydreamingg/">LinkedIn</a></div></section>
+</main>
+<div id="rail"></div>
+<footer><button id="chapter" data-go="0"><span id="number">01</span><em></em><span id="name">The Shore</span></button>
+<button id="scroll" data-go=".218"><span data-i="scroll">Scroll to explore</span><svg viewBox="0 0 22 38"><path d="M11 1v34m-7-8 7 8 7-8"/></svg></button>
+<button id="skip"><span data-i="skip">Skip experience</span> <svg viewBox="0 0 24 16"><path d="m2 1 7 7-7 7m9-14 7 7-7 7m11-14v14"/></svg></button></footer>
+<div id="progress"></div>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogHead"><span>Rose Lake</span><button id="close" aria-label="Close">×</button></div><article></article></dialog>
+<noscript><style>#journey,header,footer{display:none}</style><a style="position:fixed;bottom:10%;left:30%" href="mailto:oleksandr.stepanov.tech@gmail.com">Contact Oleksandr ↗</a></noscript>
+<script type="module" src="lake/app.js"></script>
+</body></html>
 
-        <title>Oleksandr Stepanov | AI Automation & Software Development</title>
-
-        <link rel="stylesheet" href="style.css">
-    </head>
-
-    <body>
-        <div class="page-background" aria-hidden="true"></div>
-        <div class="page-vignette" aria-hidden="true"></div>
-        <div class="ambient ambient-one" aria-hidden="true"></div>
-        <div class="ambient ambient-two" aria-hidden="true"></div>
-
-        <nav class="site-nav glass-panel" aria-label="Primary navigation">
-            <a class="nav-brand" href="#top" aria-label="Go to top of page">
-                <img src="assets/raven-avatar.png" alt="" class="nav-avatar">
-                <span class="nav-brand-copy">
-                    <strong>Oleksandr</strong>
-                    <small>@DayDreamingg-g</small>
-                </span>
-            </a>
-
-            <div class="nav-links">
-                <a href="#about-me">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
-
-        <header id="top" class="hero">
-            <div class="hero-grid">
-                <section class="discord-profile glass-panel" aria-labelledby="profile-name">
-                    <div class="profile-banner" aria-hidden="true">
-                        <div class="profile-banner-shine"></div>
-                        <span class="profile-banner-label">PORTFOLIO // 2026</span>
-                    </div>
-
-                    <div class="profile-body">
-                        <div class="profile-avatar-wrap">
-                            <img
-                                src="assets/raven-avatar.png"
-                                alt="Black raven with roses in a monochrome lavender illustration"
-                                class="profile-avatar"
-                            >
-                            <span class="profile-status" title="Open to opportunities" aria-label="Open to opportunities"></span>
-                        </div>
-
-                        <div class="profile-heading-row">
-                            <div>
-                                <h1 id="profile-name">Oleksandr Stepanov</h1>
-                                <p class="profile-handle">@DayDreamingg-g</p>
-                            </div>
-
-                            <span class="availability-pill">
-                                <span class="status-dot" aria-hidden="true"></span>
-                                Open to work
-                            </span>
-                        </div>
-
-                        <p class="profile-bio">
-                            Computer Science student building practical systems around
-                            <strong>AI automation</strong>, <strong>backend development</strong>,
-                            integrations, and full-stack applications.
-                        </p>
-
-                        <div class="profile-badges" aria-label="Main technologies">
-                            <span>n8n</span>
-                            <span>OpenAI</span>
-                            <span>ASP.NET Core</span>
-                            <span>Next.js</span>
-                            <span>PostgreSQL</span>
-                        </div>
-
-                        <div class="profile-divider"></div>
-
-                        <div class="profile-meta-grid">
-                            <div class="profile-meta">
-                                <span class="meta-label">FOCUS</span>
-                                <strong>Automation / Backend</strong>
-                            </div>
-                            <div class="profile-meta">
-                                <span class="meta-label">LOCATION</span>
-                                <strong>Ukraine · Remote</strong>
-                            </div>
-                            <div class="profile-meta">
-                                <span class="meta-label">STATUS</span>
-                                <strong class="status-text">Available</strong>
-                            </div>
-                        </div>
-
-                        <div class="hero-actions">
-                            <a class="button button-primary" href="#projects">
-                                View Projects
-                                <span aria-hidden="true">↓</span>
-                            </a>
-                            <a
-                                class="button button-glass"
-                                href="https://github.com/DayDreamingg-g"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                GitHub
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <aside class="hero-side" aria-label="Current developer status">
-                    <section class="activity-card glass-panel">
-                        <div class="activity-header">
-                            <span class="activity-kicker">CURRENT PROJECT</span>
-                            <span class="activity-live"><i></i> ACTIVE</span>
-                        </div>
-
-                        <div class="activity-main">
-                            <div class="activity-icon" aria-hidden="true">CV</div>
-                            <div>
-                                <p class="activity-title">Looking for my next role</p>
-                                <p class="activity-subtitle">Remote · AI Automation · Backend</p>
-                            </div>
-                        </div>
-
-                        <div class="activity-progress activity-progress--indeterminate" aria-hidden="true">
-                            <span></span>
-                        </div>
-
-                        <div class="activity-footer">
-                            <span>job_search.exe</span>
-                            <span>OPEN</span>
-                        </div>
-                    </section>
-
-                    <section class="quote-card glass-panel">
-                        <span class="quote-mark" aria-hidden="true">“</span>
-                        <p>I learn by building things that actually have to work.</p>
-                        <span class="quote-signature">夢想家 · DayDreaming</span>
-                    </section>
-
-                    <section class="mini-terminal glass-panel" aria-label="Developer terminal summary">
-                        <div class="terminal-topbar">
-                            <span></span><span></span><span></span>
-                            <p>oleksandr@portfolio</p>
-                        </div>
-                        <div class="terminal-body">
-                            <p><b>$</b> current_focus</p>
-                            <p class="terminal-output">AI Automation + Backend</p>
-                            <p><b>$</b> looking_for</p>
-                            <p class="terminal-output terminal-success">remote junior role / internship</p>
-                            <p class="terminal-cmd"><b>$</b> <i></i></p>
-                        </div>
-                    </section>
-                </aside>
-            </div>
-        </header>
-
-        <main>
-            <section id="about-me" class="section-card glass-panel" aria-labelledby="about-title">
-                <div class="section-heading">
-                    <div class="section-index">01</div>
-                    <div>
-                        <p class="section-kicker">PROFILE / ABOUT</p>
-                        <h2 id="about-title">Building beyond tutorials.</h2>
-                    </div>
-                </div>
-
-                <div class="about-grid">
-                    <div class="about-copy">
-                        <p class="about-lead">
-                            I like projects where different parts of a system actually have to talk to each other.
-                        </p>
-
-                        <p>
-                            My work ranges from AI-powered automation workflows and backend APIs
-                            to full-stack applications that connect external services, databases,
-                            messaging platforms, and AI models.
-                        </p>
-
-                        <p>
-                            I enjoy automating repetitive processes, designing clean backend logic,
-                            and understanding the whole path from a user action to an API request,
-                            database operation, and final result.
-                        </p>
-                    </div>
-
-                    <div class="focus-list" aria-label="Development focus">
-                        <article class="focus-item glass-inner">
-                            <span class="focus-icon" aria-hidden="true">✦</span>
-                            <div>
-                                <h3>AI Automation</h3>
-                                <p>n8n, LLM workflows, AI agents, APIs, webhooks, and integrations.</p>
-                            </div>
-                        </article>
-
-                        <article class="focus-item glass-inner">
-                            <span class="focus-icon" aria-hidden="true">⌁</span>
-                            <div>
-                                <h3>Backend</h3>
-                                <p>REST APIs, databases, application logic, CQRS, and clean architecture.</p>
-                            </div>
-                        </article>
-
-                        <article class="focus-item glass-inner">
-                            <span class="focus-icon" aria-hidden="true">↗</span>
-                            <div>
-                                <h3>Build &amp; Ship</h3>
-                                <p>Git, Docker, Linux, Vercel, deployment, debugging, and iteration.</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section id="skills" class="section-card glass-panel" aria-labelledby="skills-title">
-                <div class="section-heading">
-                    <div class="section-index">02</div>
-                    <div>
-                        <p class="section-kicker">STACK / SKILLS</p>
-                        <h2 id="skills-title">What I work with.</h2>
-                    </div>
-                </div>
-
-                <div id="skills-grid">
-                    <div class="skill-column">
-                        <details class="skill-card glass-inner">
-                            <summary><span>🤖</span> AI &amp; Automation</summary>
-                            <div class="skill-content">
-                                <p>n8n, OpenAI, AI Agents, LLM workflows</p>
-                                <p><strong>Used in:</strong></p>
-                                <ul>
-                                    <li>AI Customer Support Automation</li>
-                                    <li>n8n AI Lead Automation</li>
-                                    <li>n8n Telegram AI Script Generator</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details class="skill-card glass-inner">
-                            <summary><span>🗄️</span> Data</summary>
-                            <div class="skill-content">
-                                <p>PostgreSQL, SQLite, SQL, Prisma, Entity Framework Core</p>
-                                <p><strong>Used in:</strong></p>
-                                <ul>
-                                    <li>Beauty Booking Platform</li>
-                                    <li>MiniBank Ledger API</li>
-                                    <li>TimeMachine.Agent</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details class="skill-card glass-inner">
-                            <summary><span>🔐</span> Cybersecurity</summary>
-                            <div class="skill-content">
-                                <p>Cybersecurity fundamentals, networking, and application security</p>
-                                <p><strong>Used in:</strong></p>
-                                <ul>
-                                    <li>CyberLab</li>
-                                    <li>Personal security labs</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-
-                    <div class="skill-column">
-                        <details class="skill-card glass-inner">
-                            <summary><span>💻</span> Full-Stack</summary>
-                            <div class="skill-content">
-                                <p>React, Next.js, TypeScript, JavaScript</p>
-                                <p><strong>Used in:</strong></p>
-                                <ul>
-                                    <li>Beauty Booking Platform</li>
-                                    <li>Portfolio Website</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details class="skill-card glass-inner">
-                            <summary><span>🔗</span> Integrations</summary>
-                            <div class="skill-content">
-                                <p>Telegram Bot API, Google Sheets, OAuth 2.0, Webhooks</p>
-                                <p><strong>Used in:</strong></p>
-                                <ul>
-                                    <li>AI Customer Support Automation</li>
-                                    <li>n8n AI Lead Automation</li>
-                                    <li>n8n Telegram AI Script Generator</li>
-                                    <li>Beauty Booking Platform</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details class="skill-card glass-inner">
-                            <summary><span>🌍</span> Languages</summary>
-                            <div class="skill-content">
-                                <ul>
-                                    <li>Ukrainian</li>
-                                    <li>Russian</li>
-                                    <li>English (B1)</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-
-                    <div class="skill-column">
-                        <details class="skill-card glass-inner">
-                            <summary><span>⚙️</span> Backend</summary>
-                            <div class="skill-content">
-                                <p>ASP.NET Core, REST APIs, CQRS, MediatR</p>
-                                <p><strong>Used in:</strong></p>
-                                <ul>
-                                    <li>MiniBank Ledger API</li>
-                                    <li>Beauty Booking Platform</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details class="skill-card glass-inner">
-                            <summary><span>🛠️</span> Tools</summary>
-                            <div class="skill-content">
-                                <p>Git, GitHub, GitHub Actions, Docker, Linux, Vercel</p>
-                                <p><strong>Used for:</strong></p>
-                                <ul>
-                                    <li>Version control</li>
-                                    <li>Deployment</li>
-                                    <li>Containerization</li>
-                                    <li>Development environments</li>
-                                </ul>
-                            </div>
-                        </details>
-
-                        <details class="skill-card glass-inner">
-                            <summary><span>💼</span> Open to</summary>
-                            <div class="skill-content">
-                                <ul>
-                                    <li>Remote Junior Developer roles</li>
-                                    <li>AI Automation roles</li>
-                                    <li>Internship opportunities</li>
-                                </ul>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-            </section>
-
-            <section id="projects" class="section-card glass-panel" aria-labelledby="projects-title">
-                <div class="section-heading projects-heading">
-                    <div class="section-heading-left">
-                        <div class="section-index">03</div>
-                        <div>
-                            <p class="section-kicker">WORK / PROJECTS</p>
-                            <h2 id="projects-title">Selected projects.</h2>
-                        </div>
-                    </div>
-
-                    <a
-                        class="section-link"
-                        href="https://github.com/DayDreamingg-g"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        All repositories ↗
-                    </a>
-                </div>
-
-                <div id="projects-grid">
-                    <article class="project-card featured-project glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label">FEATURED</span>
-                            <span class="project-index">01</span>
-                        </div>
-                        <h3>AI Customer Support Automation</h3>
-                        <p>
-                            AI-powered customer support automation built with n8n,
-                            OpenAI, and PostgreSQL. Validates tickets, generates tags,
-                            assigns priority, and creates summaries.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>n8n</span><span>OpenAI</span><span>PostgreSQL</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/AI-Customer-Support-Automation" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card featured-project glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label">FEATURED</span>
-                            <span class="project-index">02</span>
-                        </div>
-                        <h3>n8n AI Lead Automation</h3>
-                        <p>
-                            AI-powered lead qualification workflow using n8n, OpenAI,
-                            Google Sheets, and Telegram. Scores leads by budget and urgency
-                            and sends priority alerts.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>n8n</span><span>OpenAI</span><span>Sheets</span><span>Telegram</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/n8n-ai-lead-automation" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card featured-project glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label">FEATURED</span>
-                            <span class="project-index">03</span>
-                        </div>
-                        <h3>Beauty Booking Platform</h3>
-                        <p>
-                            Full-stack booking platform for beauty salons built with
-                            Next.js, TypeScript, Prisma, and PostgreSQL.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/beauty-booking-site" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label project-label-secondary">AUTOMATION</span>
-                            <span class="project-index">04</span>
-                        </div>
-                        <h3>n8n Telegram AI Script Generator</h3>
-                        <p>
-                            Telegram bot built with n8n and OpenAI that generates short-form
-                            video scripts, stores generation history, and supports bot commands.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>n8n</span><span>OpenAI</span><span>Telegram</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/n8n-telegram-ai-script-generator" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label project-label-secondary">DESKTOP</span>
-                            <span class="project-index">05</span>
-                        </div>
-                        <h3>TimeMachine.Agent</h3>
-                        <p>
-                            Windows productivity tracker built with C#/.NET, SQLite,
-                            and WinAPI. Tracks active applications, idle time, focus sessions,
-                            and productivity analytics.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>C#</span><span>.NET</span><span>SQLite</span><span>WinAPI</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/TimeMachine.Agent" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label project-label-secondary">SECURITY</span>
-                            <span class="project-index">06</span>
-                        </div>
-                        <h3>CyberLab</h3>
-                        <p>
-                            Personal cybersecurity learning lab with practical exercises,
-                            notes, reports, networking work, and security experiments.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>Linux</span><span>Networking</span><span>Security</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/CyberLab" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label project-label-secondary">BACKEND</span>
-                            <span class="project-index">07</span>
-                        </div>
-                        <h3>MiniBank Ledger API</h3>
-                        <p>
-                            Backend financial ledger API built with ASP.NET Core,
-                            Clean Architecture, CQRS, Entity Framework Core, and automated tests.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>ASP.NET Core</span><span>CQRS</span><span>EF Core</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/MiniBank-Ledger-API" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-
-                    <article class="project-card glass-inner">
-                        <div class="project-topline">
-                            <span class="project-label project-label-secondary">C++</span>
-                            <span class="project-index">08</span>
-                        </div>
-                        <h3>Keyboard Prank App</h3>
-                        <p>
-                            Educational Windows C++ project exploring low-level keyboard hooks
-                            and event handling with WinAPI.
-                        </p>
-                        <div class="project-stack" aria-label="Technologies used">
-                            <span>C++</span><span>WinAPI</span>
-                        </div>
-                        <a class="project-link" href="https://github.com/DayDreamingg-g/keyboard" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-                    </article>
-                </div>
-            </section>
-        </main>
-
-        <footer id="contact" class="footer-card glass-panel">
-            <div class="footer-copy">
-                <p class="section-kicker">CONTACT / MESSAGE</p>
-                <h2>Want to build something together?</h2>
-                <p>
-                    I'm open to remote junior developer, AI automation,
-                    and internship opportunities.
-                </p>
-            </div>
-
-            <div class="contact-links">
-                <a class="button button-primary" href="mailto:oleksandr.stepanov.tech@gmail.com">
-                    Email Me <span aria-hidden="true">↗</span>
-                </a>
-                <a class="button button-glass" href="https://www.linkedin.com/in/daydreamingg/" target="_blank" rel="noopener noreferrer">
-                    LinkedIn <span aria-hidden="true">↗</span>
-                </a>
-                <a class="button button-glass" href="https://github.com/DayDreamingg-g" target="_blank" rel="noopener noreferrer">
-                    GitHub <span aria-hidden="true">↗</span>
-                </a>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Oleksandr Stepanov</p>
-                <span class="footer-motto">夢想家</span>
-                <a href="#top">Back to top ↑</a>
-            </div>
-        </footer>
-    </body>
-</html>
